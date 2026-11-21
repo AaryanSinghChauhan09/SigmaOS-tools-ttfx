@@ -1,7 +1,13 @@
-use sigmaos_tools_ttfx::{Effect, EffectConfig, TextEffect};
+//! ttfx — terminal text effects CLI.
 
 fn main() {
-    let config = EffectConfig::new(Effect::Typewriter, 50, false);
-    let effect = TextEffect::new("SigmaOS Terminal Effects", config);
-    println!("Rendered {} frames", effect.frame_count());
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match sigmaos_tools_ttfx::cli::run(&args) {
+        Ok(out) => print!("{out}"),
+        Err(e) => {
+            eprintln!("ttfx: {e}");
+            eprintln!("{}", sigmaos_tools_ttfx::cli::list_effects());
+            std::process::exit(1);
+        }
+    }
 }

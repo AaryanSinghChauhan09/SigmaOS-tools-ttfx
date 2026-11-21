@@ -1,34 +1,43 @@
-use sigmaos_tools_ttfx::{Effect, EffectConfig, TextEffect};
+//! Integration tests for sigmaos-tools-ttfx.
+
+use sigmaos_tools_ttfx::{find_effect, Frame, TermSize};
+use sigmaos_tools_ttfx::cli::{list_effects, parse_args, render_all};
 
 #[test]
-fn test_typewriter_effect_generates_frames_aaa() {
-    // Arrange
-    let config = EffectConfig::new(Effect::Typewriter, 100, false);
-    // Act
-    let effect = TextEffect::new("hello", config);
-    // Assert
-    assert_eq!(effect.frame_count(), 5);
-    assert_eq!(effect.get_frame(0), Some("h"));
-    assert_eq!(effect.get_frame(4), Some("hello"));
+fn test_list_effects() {
+    let l = list_effects();
+    assert!(l.contains("matrix"));
+    assert!(l.contains("beams"));
 }
 
 #[test]
-fn test_sparkle_effect_wraps_text_aaa() {
-    // Arrange
-    let config = EffectConfig::new(Effect::Sparkle, 50, false);
-    // Act
-    let effect = TextEffect::new("SigmaOS", config);
-    // Assert
-    assert!(effect.get_frame(0).unwrap().contains("SigmaOS"));
-    assert!(effect.frame_count() > 0);
+fn test_render_typewriter() {
+    let e = find_effect("typewriter").unwrap();
+    let args = parse_args(&["typewriter".into(), "hi".into()]).unwrap();
+    let frames = render_all(e.as_ref(), &args);
+    assert_eq!(frames.len(), 3); // "hi" = 2 chars + 1
+    assert_eq!(frames[1].rows[0], "h");
+    assert_eq!(frames[2].rows[0], "hi");
 }
 
 #[test]
-fn test_effect_config_speed_aaa() {
-    // Arrange
-    let config = EffectConfig::new(Effect::Wave, 200, true);
-    // Act
-    let speed = config.default_speed();
-    // Assert
-    assert_eq!(speed, 200);
+fn test_matrix_frames() {
+    let e = find_effect("matrix").unwrap();
+    let args = parse_args(&["matrix".into(), "test".into(), "--frames".into(), "5".into()]).unwrap();
+    let frames = render_all(e.as_ref(), &args);
+    assert_eq!(frames.len(), 5);
+    assert!(frames.iter().all(|f| f.rows.len() == args.size.rows));
+}
+
+#[test]
+fn test_frame_set_get() {
+    let mut f = Frame::blank(TermSize { cols: 10, rows: 3 });
+    f.set(2, 1, 'x');
+    assert_eq!(f.get(2, 1), Some('x'));
+    assert_eq!(f.get(0, 0), Some(' '));
+}
+
+#[test]
+fn test_unknown_effect() {
+    assert!(find_effect("bogus").is_err());
 }

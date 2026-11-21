@@ -1,16 +1,16 @@
 [component]
 name = "SigmaOS-tools-ttfx"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS Tools ttfx - Terminal text animation effects (omacom/ttfx parity)"
-upstream = []
+upstream = ["https://github.com/omacom/ttfx"]
 
 [contract]
-provides = ["component"]
+provides = ["effect-framework", "frame-renderer", "effect-registry"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 7 tests pass (registry, render, frames)"
 next_milestone = "Hardware and runtime integration"

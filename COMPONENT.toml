@@ -3,8 +3,8 @@ name = "SigmaOS-tools-ttfx"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools ttfx - Terminal text animation effects (omacom/ttfx parity)"
-upstream = ["https://github.com/omacom/ttfx"]
+description = "SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/ttfx"]
 
 [contract]
 provides = ["effect-framework", "frame-renderer", "effect-registry"]

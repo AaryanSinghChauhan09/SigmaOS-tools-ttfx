@@ -1,6 +1,6 @@
 //! SigmaOS tools-ttfx component.
 //!
-//! Rust implementation of `omacom/ttfx`: terminal text effects as a
+//! Rust implementation of `AaryanSinghChauhan09/ttfx`: terminal text effects as a
 //! single static binary — a parity port of `terminaltexteffects`.
 //!
 //! Upstream renders ASCII-art animations frame-by-frame to the

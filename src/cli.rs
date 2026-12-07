@@ -59,7 +59,11 @@ pub fn parse_args(args: &[String]) -> Result<Args, TtfxError> {
 
 /// Render all frames for an effect invocation (testable without a TTY).
 pub fn render_all(effect: &dyn Effect, args: &Args) -> Vec<crate::frame::Frame> {
-    let text = if args.text.is_empty() { "Hello" } else { &args.text };
+    let text = if args.text.is_empty() {
+        "Hello"
+    } else {
+        &args.text
+    };
     let total = effect.frame_count(text, args.size);
     let n = args.max_frames.unwrap_or(total).min(total);
     (0..n).map(|i| effect.render(text, args.size, i)).collect()

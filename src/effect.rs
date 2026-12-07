@@ -37,13 +37,13 @@ where
     F: Fn(&str, TermSize, usize) -> Frame + Send + Sync,
 {
     /// New fn-backed effect with fixed frame count.
-    pub fn new(
-        name: &'static str,
-        desc: &'static str,
-        frames: usize,
-        render_fn: F,
-    ) -> Self {
-        Self { name, desc, frames, render_fn }
+    pub fn new(name: &'static str, desc: &'static str, frames: usize, render_fn: F) -> Self {
+        Self {
+            name,
+            desc,
+            frames,
+            render_fn,
+        }
     }
 }
 
@@ -68,9 +68,15 @@ where
 /// Typewriter effect: text appears character-by-character.
 pub struct Typewriter;
 impl Effect for Typewriter {
-    fn name(&self) -> &'static str { "typewriter" }
-    fn description(&self) -> &'static str { "Type text character by character" }
-    fn frame_count(&self, text: &str, _size: TermSize) -> usize { text.chars().count() + 1 }
+    fn name(&self) -> &'static str {
+        "typewriter"
+    }
+    fn description(&self) -> &'static str {
+        "Type text character by character"
+    }
+    fn frame_count(&self, text: &str, _size: TermSize) -> usize {
+        text.chars().count() + 1
+    }
     fn render(&self, text: &str, _size: TermSize, frame: usize) -> Frame {
         let shown: String = text.chars().take(frame).collect();
         Frame { rows: vec![shown] }
@@ -80,9 +86,15 @@ impl Effect for Typewriter {
 /// Fade-in effect: characters brighten progressively (ASCII ramp).
 pub struct FadeIn;
 impl Effect for FadeIn {
-    fn name(&self) -> &'static str { "fadein" }
-    fn description(&self) -> &'static str { "Fade text in" }
-    fn frame_count(&self, _text: &str, _size: TermSize) -> usize { 10 }
+    fn name(&self) -> &'static str {
+        "fadein"
+    }
+    fn description(&self) -> &'static str {
+        "Fade text in"
+    }
+    fn frame_count(&self, _text: &str, _size: TermSize) -> usize {
+        10
+    }
     fn render(&self, text: &str, size: TermSize, frame: usize) -> Frame {
         let ramp = [' ', '.', ':', '-', '=', '+', '*', '#', '@', '█'];
         let ch = ramp[(frame * ramp.len() / 10).min(ramp.len() - 1)];
@@ -99,11 +111,17 @@ impl Effect for FadeIn {
 /// Matrix rain effect: falling characters in columns.
 pub struct MatrixRain;
 impl Effect for MatrixRain {
-    fn name(&self) -> &'static str { "matrix" }
-    fn description(&self) -> &'static str { "Matrix-style falling characters" }
-    fn frame_count(&self, _text: &str, _size: TermSize) -> usize { 60 }
+    fn name(&self) -> &'static str {
+        "matrix"
+    }
+    fn description(&self) -> &'static str {
+        "Matrix-style falling characters"
+    }
+    fn frame_count(&self, _text: &str, _size: TermSize) -> usize {
+        60
+    }
     fn render(&self, text: &str, size: TermSize, frame: usize) -> Frame {
-        const GLYPHS: &[char] = &['0','1','x','X','<','>','=','+','*','#','@',' '];
+        const GLYPHS: &[char] = &['0', '1', 'x', 'X', '<', '>', '=', '+', '*', '#', '@', ' '];
         let mut f = Frame::blank(size);
         // Seeded pseudo-random per column.
         for x in 0..size.cols {
@@ -113,7 +131,11 @@ impl Effect for MatrixRain {
                 let d = if head >= y { head - y } else { usize::MAX };
                 if d < 8 {
                     let idx = (x * 31 + y * 17 + frame * 13) % GLYPHS.len();
-                    let ch = if d == 0 { GLYPHS[idx % (GLYPHS.len()-1)] } else { GLYPHS[idx] };
+                    let ch = if d == 0 {
+                        GLYPHS[idx % (GLYPHS.len() - 1)]
+                    } else {
+                        GLYPHS[idx]
+                    };
                     f.set(x, y, ch);
                 }
             }
@@ -129,9 +151,15 @@ impl Effect for MatrixRain {
 /// Beams effect: horizontal light beams sweep across.
 pub struct Beams;
 impl Effect for Beams {
-    fn name(&self) -> &'static str { "beams" }
-    fn description(&self) -> &'static str { "Sweeping light beams" }
-    fn frame_count(&self, _text: &str, size: TermSize) -> usize { size.cols * 2 + 20 }
+    fn name(&self) -> &'static str {
+        "beams"
+    }
+    fn description(&self) -> &'static str {
+        "Sweeping light beams"
+    }
+    fn frame_count(&self, _text: &str, size: TermSize) -> usize {
+        size.cols * 2 + 20
+    }
     fn render(&self, text: &str, size: TermSize, frame: usize) -> Frame {
         let mut f = Frame::blank(size);
         let period = size.cols + 20;
@@ -139,7 +167,13 @@ impl Effect for Beams {
         for x in 0..size.cols {
             let d = (pos as isize - x as isize).unsigned_abs() as usize;
             if d < 3 {
-                let ch = if d == 0 { '#' } else if d == 1 { '+' } else { '.' };
+                let ch = if d == 0 {
+                    '#'
+                } else if d == 1 {
+                    '+'
+                } else {
+                    '.'
+                };
                 for y in 0..size.rows.min(3) {
                     f.set(x, y, ch);
                 }
@@ -155,9 +189,15 @@ impl Effect for Beams {
 /// Binary-path effect: text revealed through random binary noise.
 pub struct BinaryPath;
 impl Effect for BinaryPath {
-    fn name(&self) -> &'static str { "binarypath" }
-    fn description(&self) -> &'static str { "Text revealed through binary noise" }
-    fn frame_count(&self, text: &str, _size: TermSize) -> usize { text.len() * 3 + 10 }
+    fn name(&self) -> &'static str {
+        "binarypath"
+    }
+    fn description(&self) -> &'static str {
+        "Text revealed through binary noise"
+    }
+    fn frame_count(&self, text: &str, _size: TermSize) -> usize {
+        text.len() * 3 + 10
+    }
     fn render(&self, text: &str, size: TermSize, frame: usize) -> Frame {
         let mut f = Frame::blank(size);
         let chars: Vec<char> = text.chars().collect();
@@ -168,7 +208,11 @@ impl Effect for BinaryPath {
                 f.set(i, 0, c);
             } else {
                 // Noise around the reveal frontier.
-                let noise = if (i * 31 + frame * 17) % 4 == 0 { '1' } else { '0' };
+                let noise = if (i * 31 + frame * 17) % 4 == 0 {
+                    '1'
+                } else {
+                    '0'
+                };
                 f.set(i, 0, noise);
             }
         }
@@ -179,9 +223,15 @@ impl Effect for BinaryPath {
 /// Snow effect: falling snowflake characters.
 pub struct Snow;
 impl Effect for Snow {
-    fn name(&self) -> &'static str { "snow" }
-    fn description(&self) -> &'static str { "Falling snow" }
-    fn frame_count(&self, _text: &str, _size: TermSize) -> usize { 80 }
+    fn name(&self) -> &'static str {
+        "snow"
+    }
+    fn description(&self) -> &'static str {
+        "Falling snow"
+    }
+    fn frame_count(&self, _text: &str, _size: TermSize) -> usize {
+        80
+    }
     fn render(&self, text: &str, size: TermSize, frame: usize) -> Frame {
         const FLAKES: &[char] = &['*', '+', '.', '❄'];
         let mut f = Frame::blank(size);

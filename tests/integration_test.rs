@@ -1,7 +1,7 @@
 //! Integration tests for sigmaos-tools-ttfx.
 
-use sigmaos_tools_ttfx::{find_effect, Frame, TermSize};
 use sigmaos_tools_ttfx::cli::{list_effects, parse_args, render_all};
+use sigmaos_tools_ttfx::{find_effect, Frame, TermSize};
 
 #[test]
 fn test_list_effects() {
@@ -23,7 +23,13 @@ fn test_render_typewriter() {
 #[test]
 fn test_matrix_frames() {
     let e = find_effect("matrix").unwrap();
-    let args = parse_args(&["matrix".into(), "test".into(), "--frames".into(), "5".into()]).unwrap();
+    let args = parse_args(&[
+        "matrix".into(),
+        "test".into(),
+        "--frames".into(),
+        "5".into(),
+    ])
+    .unwrap();
     let frames = render_all(e.as_ref(), &args);
     assert_eq!(frames.len(), 5);
     assert!(frames.iter().all(|f| f.rows.len() == args.size.rows));

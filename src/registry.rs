@@ -1,6 +1,6 @@
 //! Effect registry — lookup by name.
 
-use crate::effect::{Effect, builtin_effects};
+use crate::effect::{builtin_effects, Effect};
 use crate::TtfxError;
 
 /// All registered effects.

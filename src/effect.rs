@@ -165,7 +165,7 @@ impl Effect for Beams {
         let period = size.cols + 20;
         let pos = frame % period;
         for x in 0..size.cols {
-            let d = (pos as isize - x as isize).unsigned_abs() as usize;
+            let d = (pos as isize - x as isize).unsigned_abs();
             if d < 3 {
                 let ch = if d == 0 {
                     '#'
@@ -208,7 +208,7 @@ impl Effect for BinaryPath {
                 f.set(i, 0, c);
             } else {
                 // Noise around the reveal frontier.
-                let noise = if (i * 31 + frame * 17) % 4 == 0 {
+                let noise = if (i * 31 + frame * 17).is_multiple_of(4) {
                     '1'
                 } else {
                     '0'

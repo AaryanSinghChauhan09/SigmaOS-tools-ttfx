@@ -1,47 +1,32 @@
 # SigmaOS-tools-ttfx Component Wiki
 
-## Overview
-SigmaOS-tools-ttfx provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-tools-ttfx Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-tools-ttfx Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-tools-ttfx Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-tools-ttfx APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-tools-ttfx extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-tools-ttfx follows a SigmaOS-tools-ttfx pattern:
-- **SigmaOS-tools-ttfx Core**: Provides SigmaOS-tools-ttfx support, SigmaOS-tools-ttfx management, and SigmaOS-tools-ttfx tracking
-- **Management**: Supports SigmaOS-tools-ttfx management, SigmaOS-tools-ttfx configuration, and SigmaOS-tools-ttfx lifecycle
-- **Tracking**: Supports SigmaOS-tools-ttfx status, SigmaOS-tools-ttfx tracking, and SigmaOS-tools-ttfx lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-tools-ttfx configurations or unsupported SigmaOS-tools-ttfx types
+- **Provides:** effect-framework, frame-renderer, effect-registry
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-tools-ttfx by given configuration
-- Register a SigmaOS-tools-ttfx by given name
-- Get SigmaOS-tools-ttfx status and SigmaOS-tools-ttfx availability
-- Track SigmaOS-tools-ttfx management and SigmaOS-tools-ttfx tracking
-- Error types for SigmaOS-tools-ttfx failure scenarios or unsupported SigmaOS-tools-ttfx types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-tools-ttfx configuration
-2. **Act**: Execute the code under test (SigmaOS-tools-ttfx init, SigmaOS-tools-ttfx management)
-3. **Assert**: Verify the expected SigmaOS-tools-ttfx results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-tools-ttfx initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-tools-ttfx failure scenarios
-- Unit tests provided for SigmaOS-tools-ttfx management and configuration
-- Integration tests for full SigmaOS-tools-ttfx system with actual SigmaOS-tools-ttfx integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-tools-ttfx types
-- Expand SigmaOS-tools-ttfx capabilities (SigmaOS-tools-ttfx features, SigmaOS-tools-ttfx configurations, SigmaOS-tools-ttfx tracking)
-- Add lifecycle features (SigmaOS-tools-ttfx tracking, SigmaOS-tools-ttfx lifecycle, SigmaOS-tools-ttfx propagation)
-- Create integration tests with actual SigmaOS-tools-ttfx systems and SigmaOS-tools-ttfx integration
-- Implement SigmaOS-tools-ttfx persistence and SigmaOS-tools-ttfx state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-tools-ttfx-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*

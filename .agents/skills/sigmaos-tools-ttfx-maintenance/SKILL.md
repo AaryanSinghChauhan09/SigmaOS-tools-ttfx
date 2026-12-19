@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-ttfx-maintenance
-description: Maintain SigmaOS-tools-ttfx (system): SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
+description: "Maintain SigmaOS-tools-ttfx (system): SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)"
 ---
 
 # SigmaOS-tools-ttfx Maintenance & Parity Skill

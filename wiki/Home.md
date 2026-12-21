@@ -4,7 +4,7 @@ SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx 
 
 ## Overview
 
-`SigmaOS-tools-ttfx` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tools-ttfx` — SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

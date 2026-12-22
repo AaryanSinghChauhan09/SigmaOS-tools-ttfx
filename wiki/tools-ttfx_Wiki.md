@@ -4,7 +4,7 @@ SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx 
 
 ## Component contract
 
-- **Provides:** effect-framework, frame-renderer, effect-registry
+- **Provides:** `effect-framework`, `frame-renderer`, `effect-registry`
 - **Maturity:** Implemented
 - **Language:** rust
 

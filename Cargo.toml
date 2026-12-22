@@ -3,7 +3,7 @@ name = "sigmaos-tools-ttfx"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS tools-ttfx component"
+description = "SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)"
 
 [lib]
 name = "sigmaos_tools_ttfx"

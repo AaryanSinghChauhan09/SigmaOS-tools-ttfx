@@ -1,6 +1,6 @@
 # SigmaOS-tools-ttfx Component Wiki
 
-SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
+Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
 
 ## Component contract
 

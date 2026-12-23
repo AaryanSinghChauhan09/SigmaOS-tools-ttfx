@@ -1,6 +1,6 @@
 # SigmaOS-tools-ttfx
 
-- **Description:** SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
+- **Description:** Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~508 non-empty LOC
 - **Tests:** `tests/` present

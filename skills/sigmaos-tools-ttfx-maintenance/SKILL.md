@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-ttfx` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-tools-ttfx` |
 | **Kebab** | `tools-ttfx` |
-| **Description** | SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity) |
+| **Description** | Terminal text animation effects (AaryanSinghChauhan09/ttfx parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

@@ -3,7 +3,7 @@ name = "SigmaOS-tools-ttfx"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools ttfx - Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)"
+description = "Terminal text animation effects (AaryanSinghChauhan09/ttfx parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/ttfx"]
 
